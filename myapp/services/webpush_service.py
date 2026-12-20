@@ -1,4 +1,3 @@
-
 import json
 
 from pywebpush import webpush, WebPushException
@@ -6,6 +5,14 @@ from django.conf import settings
 
 
 def send_web_push(subscription_info, title, message):
+
+    if not settings.VAPID_SUBJECT or "replace-with" in settings.VAPID_SUBJECT:
+        print("WEB PUSH NOT SENT: VAPID_SUBJECT is missing or not configured")
+        return None
+
+    if not settings.VAPID_PRIVATE_KEY.exists():
+        print("WEB PUSH NOT SENT: VAPID private key file is missing")
+        return None
 
     try:
 
@@ -45,6 +52,16 @@ def send_web_push(subscription_info, title, message):
                 "WEB PUSH RESPONSE BODY:",
                 e.response.text
             )
+
+            if e.response.status_code in (404, 410):
+                try:
+                    from myapp.models import PushSubscription
+                    endpoint = subscription_info.get("endpoint")
+                    if endpoint:
+                        deleted, _ = PushSubscription.objects.filter(endpoint=endpoint).delete()
+                        print("REMOVED EXPIRED PUSH SUBSCRIPTION:", deleted)
+                except Exception as cleanup_error:
+                    print("SUBSCRIPTION CLEANUP ERROR:", cleanup_error)
 
         return None
 

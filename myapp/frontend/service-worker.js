@@ -19,7 +19,11 @@ self.addEventListener("push", (event) => {
     const title = data.title || "Notification";
 
     const options = {
-        body: data.body || "You have a new notification."
+        body: data.message || data.body || "You have a new notification.",
+        tag: data.tag || "notification-system",
+        renotify: true,
+        requireInteraction: false,
+        silent: false
     };
 
     event.waitUntil(

@@ -75,6 +75,45 @@ class NotificationTemplate(models.Model):
         return f"{self.trigger.name} - {self.channel}"
 
 
+class UserNotificationPreference(models.Model):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="notification_preference"
+    )
+
+    email_enabled = models.BooleanField(default=True)
+    web_push_enabled = models.BooleanField(default=True)
+    whatsapp_enabled = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.user.username} notification preferences"
+
+
+class WhatsAppRecipient(models.Model):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="whatsapp_recipient"
+    )
+
+    phone_number = models.CharField(max_length=25)
+
+    is_active = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.user.username} - {self.phone_number}"
+
+
 class PushSubscription(models.Model):
 
     user = models.ForeignKey(
@@ -93,4 +132,4 @@ class PushSubscription(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.endpoint[:50]    
+        return self.endpoint[:50]

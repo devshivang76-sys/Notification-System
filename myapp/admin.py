@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Trigger, NotificationTemplate
+from .models import Trigger, NotificationTemplate, WhatsAppRecipient, UserNotificationPreference
 
 
 @admin.register(Trigger)
@@ -45,3 +45,16 @@ class NotificationTemplateAdmin(admin.ModelAdmin):
         'subject',
         'content',
     )
+
+
+@admin.register(UserNotificationPreference)
+class UserNotificationPreferenceAdmin(admin.ModelAdmin):
+    list_display = ('user', 'email_enabled', 'web_push_enabled', 'whatsapp_enabled', 'updated_at')
+    list_filter = ('email_enabled', 'web_push_enabled', 'whatsapp_enabled')
+
+
+@admin.register(WhatsAppRecipient)
+class WhatsAppRecipientAdmin(admin.ModelAdmin):
+    list_display = ('user', 'phone_number', 'is_active', 'updated_at')
+    list_filter = ('is_active',)
+    search_fields = ('user__username', 'phone_number')
