@@ -170,7 +170,7 @@ MAILERS = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5500",
     "http://127.0.0.1:5500",
-    "https://notification-system-eta-seven.vercel.app",
+    "https://notification-system-frontend-one.vercel.app",,
 ]
 
 CORS_ALLOW_CREDENTIALS = True
@@ -184,7 +184,7 @@ CSRF_COOKIE_SECURE = not DEBUG
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:5500",
     "http://127.0.0.1:5500",
-    "https://notification-system-eta-seven.vercel.app",
+    "https://notification-system-frontend-one.vercel.app",,
 ]
 
 # WhatsApp Cloud API Settings
