@@ -37,12 +37,16 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-local-development-k
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "True").lower() in ("1", "true", "yes")
 
-ALLOWED_HOSTS = [ 
-    "localhost",
-    "127.0.0.1",
-    "notification-system-1-cumz.onrender.com",
-    ]
+# ALLOWED_HOSTS = [ 
+#     "localhost",
+#     "127.0.0.1",
+#     "notification-system-1-cumz.onrender.com",
+#     ]
 
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+
+if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
+    ALLOWED_HOSTS.append(os.getenv("RENDER_EXTERNAL_HOSTNAME"))
 
 # Application definition
 
