@@ -202,7 +202,7 @@ def login_user(request):
             is_active=True
         ).first()
 
-        if push_template and preference.web_push_enabled:
+        if push_template and preference and preference.web_push_enabled:
 
             subscriptions = PushSubscription.objects.filter(
                 user=user
@@ -350,7 +350,7 @@ def logout_user(request):
             is_active=True
         ).first()
 
-        if push_template and preference.web_push_enabled:
+        if push_template and preference and preference.web_push_enabled:
 
             subscriptions = PushSubscription.objects.filter(
                 user=user
@@ -708,3 +708,10 @@ def render_template_text(text, user=None):
         for placeholder, value in replacements.items():
             rendered = rendered.replace(placeholder, value)
     return rendered
+
+@api_view(['POST'])
+@authentication_classes([SessionAuthentication])
+@permission_classes([IsAuthenticated])
+def admin_logout(request):
+    logout(request)
+    return Response({"message": "Admin logout successful"})

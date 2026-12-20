@@ -30,7 +30,7 @@ from .views import (
     login_user,
     logout_user,
     save_push_subscription,
-    test_web_push, test_whatsapp, register_user, admin_login, get_csrf_token,
+    test_web_push, test_whatsapp, register_user, admin_login, admin_logout, get_csrf_token,
     admin_users, update_user_notification_preferences
 )
 
@@ -48,4 +48,5 @@ urlpatterns = [
     path('csrf/', get_csrf_token),
     path('admin/users/', admin_users),
     path('admin/users/<int:user_id>/preferences/', update_user_notification_preferences),
+    path('admin-logout/', admin_logout),
 ]

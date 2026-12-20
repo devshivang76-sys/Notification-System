@@ -18,7 +18,7 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Load project/.env and ensure its values override stale process variables.
-load_dotenv(BASE_DIR / "project" / ".env", override=True)
+load_dotenv(BASE_DIR / "project" / ".env", override=False)
 
 BREVO_API_KEY = os.getenv("BREVO_API_KEY")
 BREVO_FROM_EMAIL = os.getenv("BREVO_FROM_EMAIL")
